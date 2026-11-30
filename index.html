@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171812">
+  <meta name="description" content="cortophotooo, une galerie photo personnalisable à Toulouse.">
+  <title>cortophotooo — galerie photo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=IBM+Plex+Mono:wght@400;500;600;700&family=Knewave&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="albums.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#accueil"><span class="wordmark-slash">/</span>cortophotooo</a>
+    <nav class="navigation" aria-label="Navigation principale">
+      <a href="#accueil">Début</a>
+      <a href="#dossiers">Albums</a>
+      <a href="#apropos">À propos</a>
+      <a href="#reseaux">Réseaux</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="opening" id="accueil">
+      <div class="opening-copy">
+        <nav class="opening-albums" aria-label="Parcourir les albums">
+          <span class="opening-albums-label">Albums</span>
+          <div class="opening-album-links" id="opening-album-links"></div>
+        </nav>
+        <p class="eyebrow"><span>Photographe amateur</span><span>Toulouse</span></p>
+        <h1>street<br><span>photo</span></h1>
+        <p class="intro">Une galerie personnelle de streetphoto à Toulouse, entre manifestations, blocus et portraits.</p>
+        <a class="jump-link" href="#dossiers">Parcourir les albums <span aria-hidden="true">↘</span></a>
+        <p class="total-label"><span id="photo-total">00</span> images publiées</p>
+      </div>
+
+      <div class="poster" aria-hidden="true">
+        <span class="poster-acab">ACAB</span>
+      </div>
+    </section>
+
+    <section class="gallery" id="galerie" aria-labelledby="active-album">
+      <div class="gallery-heading">
+        <div>
+          <p class="section-topline" id="gallery-label">02 — La sélection</p>
+          <h2 id="active-album" tabindex="-1">Mes meilleures photos</h2>
+        </div>
+        <p class="photo-count" id="photo-count">0 photo</p>
+      </div>
+      <a class="album-back-link" href="#dossiers" hidden>← Retour aux albums</a>
+      <div class="photo-grid" id="photo-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state">
+        <p class="empty-index" id="empty-index">Aperçu de la sélection</p>
+        <p class="empty-title">Aucune photo mise en avant pour le moment.</p>
+      </div>
+    </section>
+
+    <section class="directory" id="dossiers" aria-labelledby="directory-title">
+      <div class="section-topline">
+        <p>01 — Le classement</p>
+        <p>Albums ouverts à la consultation</p>
+      </div>
+      <div class="directory-heading">
+        <h2 id="directory-title">Choisir<br>un dossier</h2>
+      </div>
+      <ol class="album-list" id="album-list"></ol>
+    </section>
+
+    <section class="about" id="apropos">
+      <p class="section-topline">03 — Mentions</p>
+      <div>
+        <h2 class="rights-title">Mes photos sont libres de droits pour les particuliers.</h2>
+        <p>Veillez toutefois à obtenir le consentement de chaque personne apparaissant sur les photos.</p>
+        <nav class="social-links" id="reseaux" aria-label="Réseaux sociaux de cortophotooo">
+          <a href="https://www.instagram.com/corto_photooo/" target="_blank" rel="noopener noreferrer">
+            <span>Instagram</span>
+            <strong>@corto_photooo</strong>
+          </a>
+          <a href="https://www.tiktok.com/@cortophotooo" target="_blank" rel="noopener noreferrer">
+            <span>TikTok</span>
+            <strong>@cortophotooo</strong>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>cortophotooo</span>
+    <span>Site public · admin démo</span>
+    <span class="footer-ai-credit">Ce site a été codé à l’aide d’une IA tournant en local.</span>
+    <a class="admin-login-link" href="admin.html">Se connecter en tant qu’admin</a>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo en grand format">
+    <button class="lightbox-close" type="button" aria-label="Fermer">×</button>
+    <img id="lightbox-image" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
+</body>
+</html>

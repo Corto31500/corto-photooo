@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171812">
+  <title>Administration démo — cortophotooo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=IBM+Plex+Mono:wght@400;500;600;700&family=Knewave&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="masthead">
+    <a class="wordmark" href="index.html"><span class="wordmark-slash">/</span>cortophotooo</a>
+    <nav class="navigation" aria-label="Navigation principale">
+      <a href="index.html">Retour au site</a>
+    </nav>
+  </header>
+
+  <main class="admin-shell">
+    <div class="admin-hero">
+      <p class="admin-eyebrow">Espace de démonstration</p>
+      <h1>Administration</h1>
+      <p>Cette page montre seulement un écran de connexion fictif. Elle ne permet pas de publier ni de modifier le site.</p>
+    </div>
+
+    <p class="admin-status" id="admin-status" role="status" aria-live="polite" hidden></p>
+
+    <section class="admin-panel admin-login" id="login-panel">
+      <h2>Entrer dans la démo</h2>
+      <p>Code de démonstration : <strong>DEMO</strong>. Ce code est visible dans les fichiers du site et ne protège pas le site.</p>
+      <form class="admin-form" id="login-form">
+        <label for="login-code">Code de démonstration</label>
+        <input id="login-code" name="code" type="password" autocomplete="off" required>
+        <button class="admin-button" type="submit">Ouvrir la démo</button>
+      </form>
+    </section>
+
+    <section class="admin-panel" id="admin-demo" hidden>
+      <h2 tabindex="-1">Mode démonstration</h2>
+      <p>Vous êtes dans un écran fictif. Aucun formulaire d’ajout, de modification ou de suppression n’est disponible; rien ne peut être enregistré.</p>
+      <button class="admin-button admin-button-secondary" id="logout-button" type="button">Fermer la démo</button>
+    </section>
+  </main>
+
+  <footer class="footer admin-footer">
+    <span>cortophotooo · espace démo</span>
+    <a href="index.html">Retour au site public</a>
+  </footer>
+</body>
+</html>
