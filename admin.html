@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171812">
+  <meta name="description" content="Préparer simplement l’ajout de photos dans la galerie cortophotooo.">
+  <title>Ajouter des photos — cortophotooo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=IBM+Plex+Mono:wght@400;500;600;700&family=Knewave&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="albums.js" defer></script>
+  <script src="existing-images.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="masthead">
+    <a class="wordmark" href="index.html"><span class="wordmark-slash">/</span>cortophotooo</a>
+    <nav class="navigation" aria-label="Navigation principale">
+      <a href="index.html">Retour au site</a>
+    </nav>
+  </header>
+
+  <main class="admin-shell">
+    <div class="admin-hero">
+      <p class="admin-eyebrow">Outil de préparation · GitHub Pages</p>
+      <h1>Ajouter des photos</h1>
+      <p>Choisissez plusieurs photos, classez-les et téléchargez le fichier de données prêt à publier. Cette page ne téléverse rien sur Internet.</p>
+    </div>
+
+    <p class="admin-status" id="admin-status" role="status" aria-live="polite" hidden></p>
+
+    <section class="admin-panel" aria-labelledby="classify-existing-title">
+      <h2 id="classify-existing-title">1. Classer les photos déjà sur le site</h2>
+      <p class="admin-existing-count" id="existing-photo-count"></p>
+      <div class="admin-bulk-album">
+        <label for="existing-bulk-album">Classer toutes ces photos dans le même album</label>
+        <div class="admin-bulk-controls">
+          <select id="existing-bulk-album"></select>
+          <button class="admin-button" id="apply-existing-bulk-album" type="button">Appliquer à toutes</button>
+        </div>
+      </div>
+      <ol class="admin-photo-list" id="existing-photo-list"></ol>
+    </section>
+
+    <section class="admin-panel" aria-labelledby="choose-photos-title">
+      <h2 id="choose-photos-title">2. Ajouter de nouvelles photos</h2>
+      <div class="admin-form">
+        <label for="photo-files">Photos à ajouter depuis votre appareil (sélection multiple possible)</label>
+        <input id="photo-files" type="file" accept="image/*" multiple>
+        <p class="admin-help">Sur téléphone, gardez le doigt appuyé pour sélectionner plusieurs images. Vous pouvez ajouter d’autres photos ensuite.</p>
+      </div>
+      <p class="admin-existing-count" id="published-photo-count"></p>
+    </section>
+
+    <section class="admin-panel" id="photo-editor" aria-labelledby="photo-editor-title" hidden>
+      <div class="admin-section-heading">
+        <div>
+          <p class="admin-eyebrow">3. Vérifier le classement</p>
+          <h2 id="photo-editor-title">Nouvelles photos choisies</h2>
+        </div>
+        <button class="admin-button admin-button-secondary" id="clear-photos" type="button">Tout retirer</button>
+      </div>
+      <p id="selected-photo-count"></p>
+      <div class="admin-bulk-album">
+        <label for="bulk-album">Classer toutes les photos dans le même album</label>
+        <div class="admin-bulk-controls">
+          <select id="bulk-album"></select>
+          <button class="admin-button" id="apply-bulk-album" type="button">Appliquer à toutes</button>
+        </div>
+      </div>
+      <ol class="admin-photo-list" id="photo-list"></ol>
+    </section>
+
+    <section class="admin-panel" aria-labelledby="generate-title">
+      <h2 id="generate-title">4. Préparer les données</h2>
+      <p>Le fichier téléchargé conservera les photos déjà classées et ajoutera les images sélectionnées ci-dessus.</p>
+      <button class="admin-button" id="generate-data" type="button">Télécharger le fichier albums.js</button>
+    </section>
+
+    <section class="admin-panel" aria-labelledby="publish-title">
+      <h2 id="publish-title">5. Publier sur GitHub Pages</h2>
+      <p>GitHub Pages est un site statique : il ne peut pas enregistrer les fichiers dans le dépôt depuis cette page. Aucun mot de passe ni jeton GitHub n’est demandé ici.</p>
+      <ol class="admin-publish-steps">
+        <li><strong>Images déjà présentes.</strong> Les photos classées dans la première étape sont déjà dans le dossier <code>images</code> : ne les téléversez pas une seconde fois. Pour les nouvelles photos, ouvrez ce dossier dans GitHub, choisissez <strong>Add file → Upload files</strong>, puis sélectionnez uniquement ces nouveaux fichiers.</li>
+        <li><strong>Remplacer les données.</strong> Revenez à la racine du dépôt, choisissez <strong>Add file → Upload files</strong>, ajoutez le fichier <code>albums.js</code> téléchargé et validez. Il remplacera l’ancien fichier.</li>
+        <li><strong>Vérifier le site.</strong> Une fois GitHub Pages à jour, actualisez la galerie. Les photos envoyées au dépôt sont publiques.</li>
+      </ol>
+      <p class="admin-setup-warning">La sélection faite ici reste sur votre appareil jusqu’à ce que vous téléversiez vous-même les photos et le fichier de données sur GitHub.</p>
+    </section>
+  </main>
+
+  <footer class="footer admin-footer">
+    <span>cortophotooo · préparation des photos</span>
+    <a href="index.html">Retour au site public</a>
+  </footer>
+</body>
+</html>
