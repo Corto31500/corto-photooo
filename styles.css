@@ -840,11 +840,20 @@ code {
   border-top: 1px solid var(--brown);
 }
 
-.admin-photo-item img {
+.admin-photo-preview {
   width: 120px;
   height: 96px;
-  object-fit: cover;
+  display: block;
+  padding: 0;
+  border: 0;
   background: var(--ink);
+  cursor: zoom-in;
+}
+
+.admin-photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .admin-photo-details {
@@ -892,7 +901,11 @@ code {
 .admin-footer a { color: var(--green); }
 
 .lightbox {
-  position: relative;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
   width: min(94vw, 1200px);
   max-width: none;
   max-height: 94vh;
@@ -986,7 +999,7 @@ code {
   .admin-section-heading .admin-button { width: 100%; }
   .admin-bulk-controls { grid-template-columns: 1fr; }
   .admin-photo-item { grid-template-columns: 72px minmax(0, 1fr); gap: .65rem; }
-  .admin-photo-item img { width: 72px; height: 64px; }
+  .admin-photo-preview { width: 72px; height: 64px; }
   .admin-photo-controls { grid-template-columns: 1fr; }
   .admin-remove-photo { grid-column: 1; justify-self: start; }
   .admin-publish-steps { padding-left: 1.2rem; }

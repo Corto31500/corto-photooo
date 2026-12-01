@@ -11,6 +11,9 @@ const publishedPhotoCount = document.querySelector("#published-photo-count");
 const bulkAlbum = document.querySelector("#bulk-album");
 const existingBulkAlbum = document.querySelector("#existing-bulk-album");
 const statusMessage = document.querySelector("#admin-status");
+const lightbox = document.querySelector("#admin-lightbox");
+const lightboxImage = document.querySelector("#admin-lightbox-image");
+const lightboxCaption = document.querySelector("#admin-lightbox-caption");
 const photos = [];
 
 if (!Array.isArray(albums) || !Array.isArray(classifiedPhotos) || !Array.isArray(availableImages)) {
@@ -75,10 +78,16 @@ function createPhotoItem(photo, isExisting) {
   const item = document.createElement("li");
   item.className = "admin-photo-item";
 
+  const previewButton = document.createElement("button");
+  previewButton.className = "admin-photo-preview";
+  previewButton.type = "button";
+  previewButton.setAttribute("aria-label", `Agrandir : ${photo.title || fileName}`);
   const preview = document.createElement("img");
   preview.src = photo.previewUrl || photo.filePath;
   preview.alt = "";
   preview.loading = "lazy";
+  previewButton.append(preview);
+  previewButton.addEventListener("click", () => openPhoto(photo, fileName));
 
   const details = document.createElement("div");
   details.className = "admin-photo-details";
@@ -95,6 +104,7 @@ function createPhotoItem(photo, isExisting) {
   titleInput.value = photo.title;
   titleInput.addEventListener("input", () => {
     photo.title = titleInput.value;
+    previewButton.setAttribute("aria-label", `Agrandir : ${photo.title || fileName}`);
   });
   titleLabel.append(titleInput);
 
@@ -141,8 +151,16 @@ function createPhotoItem(photo, isExisting) {
   }
 
   details.append(fileNameLabel, titleLabel, controls);
-  item.append(preview, details);
+  item.append(previewButton, details);
   return item;
+}
+
+function openPhoto(photo, fileName) {
+  const title = photo.title.trim() || fileName;
+  lightboxImage.src = photo.previewUrl || photo.filePath;
+  lightboxImage.alt = title;
+  lightboxCaption.textContent = title;
+  lightbox.showModal();
 }
 
 function renderPhotos() {
@@ -318,5 +336,10 @@ document.querySelector("#clear-photos").addEventListener("click", () => {
 });
 
 document.querySelector("#generate-data").addEventListener("click", generateDataFile);
+document.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) lightbox.close();
+});
+lightbox.addEventListener("close", () => lightboxImage.removeAttribute("src"));
 
 renderExistingPhotos();
